@@ -48,7 +48,7 @@ def granger_causality_test() -> None:
         logger.info(f"Durbin-Watson statistic for {col}: {dw_stat:.2f}")
 
     forecast = fitted_model.forecast(data_diff.values[-lag_order.aic :], steps=30)
-    forecast_index = pd.date_range(start=data.index[-1], periods=30, freq="M")
+    forecast_index = pd.date_range(start=data.index[-1], periods=30, freq="ME")
     forecast_df = pd.DataFrame(forecast, index=forecast_index, columns=data.columns)
     np.exp(forecast_df.cumsum()) * data.iloc[-1]
 
