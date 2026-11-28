@@ -2,6 +2,8 @@
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -14,6 +16,8 @@ from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 from statsmodels.stats.stattools import durbin_watson
 from statsmodels.tsa.api import VAR, VARMAX
 from statsmodels.tsa.stattools import adfuller
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def check_stationarity(series, name):
