@@ -9,7 +9,6 @@ dependencies = [
     "numpy>=2.4.4",
     "pandas>=2.2,<3",
     "pandas-datareader>=0.10.0",
-    "plotsmith>=0.1.5",
     "pmdarima>=2.1.1",
     "scikit-learn>=1.8.0",
     "statsmodels>=0.14.6",

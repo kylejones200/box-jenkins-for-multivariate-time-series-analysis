@@ -29,9 +29,7 @@ kiwisolver==1.5.0
 lxml==6.1.0
     # via pandas-datareader
 matplotlib==3.10.9
-    # via
-    #   box-jenkins-for-multivariate-time-series-analysis
-    #   plotsmith
+    # via box-jenkins-for-multivariate-time-series-analysis
 networkx==3.7
     # via timesmith
 numpy==2.4.4
@@ -41,7 +39,6 @@ numpy==2.4.4
     #   matplotlib
     #   pandas
     #   patsy
-    #   plotsmith
     #   pmdarima
     #   scikit-learn
     #   scipy
@@ -57,7 +54,6 @@ pandas==2.3.3
     # via
     #   box-jenkins-for-multivariate-time-series-analysis
     #   pandas-datareader
-    #   plotsmith
     #   pmdarima
     #   statsmodels
     #   timesmith
@@ -67,8 +63,6 @@ patsy==1.0.2
     # via statsmodels
 pillow==12.2.0
     # via matplotlib
-plotsmith==0.1.5
-    # via box-jenkins-for-multivariate-time-series-analysis
 pluggy==1.7.0
     # via pytest
 pmdarima==2.1.1

@@ -28,7 +28,6 @@ dependencies = [
     { name = "numpy" },
     { name = "pandas" },
     { name = "pandas-datareader" },
-    { name = "plotsmith" },
     { name = "pmdarima" },
     { name = "pydantic" },
     { name = "pytest" },
@@ -43,7 +42,6 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.4.4" },
     { name = "pandas", specifier = ">=2.2,<3" },
     { name = "pandas-datareader", specifier = ">=0.10.0" },
-    { name = "plotsmith", specifier = ">=0.1.5" },
     { name = "pmdarima", specifier = ">=2.1.1" },
     { name = "pydantic", specifier = ">=2.10.0" },
     { name = "pytest", specifier = ">=8.0" },
@@ -755,20 +753,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/c9/e4/4b64a97d71b2a83158134abbb2f5bd3f8a2ea691361282f010998f339ec7/pillow-12.2.0-cp314-cp314t-win32.whl", hash = "sha256:6bb77b2dcb06b20f9f4b4a8454caa581cd4dd0643a08bacf821216a16d9c8354", size = 6482084, upload-time = "2026-04-01T14:45:47.568Z" },
     { url = "https://files.pythonhosted.org/packages/ba/13/306d275efd3a3453f72114b7431c877d10b1154014c1ebbedd067770d629/pillow-12.2.0-cp314-cp314t-win_amd64.whl", hash = "sha256:6562ace0d3fb5f20ed7290f1f929cae41b25ae29528f2af1722966a0a02e2aa1", size = 7225152, upload-time = "2026-04-01T14:45:50.032Z" },
     { url = "https://files.pythonhosted.org/packages/ff/6e/cf826fae916b8658848d7b9f38d88da6396895c676e8086fc0988073aaf8/pillow-12.2.0-cp314-cp314t-win_arm64.whl", hash = "sha256:aa88ccfe4e32d362816319ed727a004423aab09c5cea43c01a4b435643fa34eb", size = 2556579, upload-time = "2026-04-01T14:45:52.529Z" },
-]
-
-[[package]]
-name = "plotsmith"
-version = "0.1.5"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "matplotlib" },
-    { name = "numpy" },
-    { name = "pandas" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f3/c3/f9119f4a3f13f2ce6f6d668354318297888388a7e18f33959a083e99dd6d/plotsmith-0.1.5.tar.gz", hash = "sha256:5854c45b26dbfb48477d75186551a0c1ed03b81e9b1d5d4e369a4d3024fdabf2", size = 25560, upload-time = "2026-01-09T17:09:19.545Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/91/7b/0c8455a84a0695fc8bfab8c459ab40e344f6d5688456f9edc7f2e8e422ea/plotsmith-0.1.5-py3-none-any.whl", hash = "sha256:872bfb1618180083fab2348affcd8b304ac78b07ec37fd762f72e58090c612c0", size = 22347, upload-time = "2026-01-09T17:09:17.976Z" },
 ]
 
 [[package]]
