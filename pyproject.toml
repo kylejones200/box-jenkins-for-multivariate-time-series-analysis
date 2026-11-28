@@ -7,13 +7,17 @@ dependencies = [
     "pytest>=8.0",
     "matplotlib>=3.10.9",
     "numpy>=2.4.4",
-    "pandas>=3.0.3",
+    "pandas>=2.2,<3",
     "pandas-datareader>=0.10.0",
     "plotsmith>=0.1.5",
     "pmdarima>=2.1.1",
     "scikit-learn>=1.8.0",
     "statsmodels>=0.14.6",
+    "timesmith>=0.1.1",
 ]
+
+[tool.uv]
+package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
