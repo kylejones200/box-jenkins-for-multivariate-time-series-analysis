@@ -1,18 +1,42 @@
-"""Generated from Jupyter notebook: Box-Jenkins Methodology with timesmith and plotsmith
+"""Generated from Jupyter notebook: Box-Jenkins Methodology with timesmith and matplotlib
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
 import warnings
 from datetime import datetime
+from pathlib import Path
 
 import matplotlib
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pandas_datareader.data as web
-import plotsmith as ps
 from statsmodels.stats.stattools import durbin_watson
 from statsmodels.tsa.stattools import adfuller, grangercausalitytests
 from statsmodels.tsa.vector_ar.var_model import VAR
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
+
+
+def plot_timeseries(data, title, xlabel, ylabel, figsize):
+    """Plot a Series, or each column of a DataFrame, against its index."""
+    frame = data.to_frame() if isinstance(data, pd.Series) else data
+    fig, ax = plt.subplots(figsize=figsize)
+    for column in frame.columns:
+        ax.plot(frame.index, frame[column], label=column)
+    ax.set(title=title, xlabel=xlabel, ylabel=ylabel)
+    ax.legend()
+    return fig, ax
+
+
+def plot_forecast(history, forecast, title, xlabel, ylabel, figsize):
+    """Plot the historical series followed by its forecast."""
+    fig, ax = plt.subplots(figsize=figsize)
+    ax.plot(history.index, history, label="Actual")
+    ax.plot(forecast.index, forecast, label="VAR Forecast")
+    ax.set(title=title, xlabel=xlabel, ylabel=ylabel)
+    ax.legend()
+    return fig, ax
 
 
 def notebook_step_001() -> None:
@@ -50,8 +74,8 @@ def load_economic_data_from_fred_using_pandas_datare() -> None:
         print(f"✓ Created synthetic data: {len(data_var)} observations")
 
 
-def visualize_multivariate_data_using_plotsmith() -> None:
-    ps.plot_timeseries(
+def visualize_multivariate_data() -> None:
+    plot_timeseries(
         data_var,
         title="Multivariate Time Series",
         xlabel="Time",
@@ -80,7 +104,7 @@ def check_stationarity_for_all_series() -> None:
         result = adfuller(data_var_diff[col].dropna())
         print(f"{col}: p-value = {result[1]:.4f}")
 
-    ps.plot_timeseries(
+    plot_timeseries(
         data_var_diff,
         title="Differenced Multivariate Series",
         xlabel="Time",
@@ -125,13 +149,13 @@ def create_and_fit_var_model() -> None:
     print(fitted_var.summary())
 
 
-def get_residuals_and_visualize_using_plotsmith() -> None:
+def get_residuals_and_visualize() -> None:
     print("=" * 70)
     print("VAR MODEL DIAGNOSTICS")
     print("=" * 70 + "\n")
     residuals_var = fitted_var.resid
     for col in residuals_var.columns:
-        ps.plot_timeseries(
+        plot_timeseries(
             residuals_var[col],
             title=f"Residuals: {col}",
             xlabel="Time",
@@ -167,9 +191,9 @@ def forecast_next_20_periods() -> None:
     for col in data_var.columns:
         historical_subset = data_var[col].iloc[-100:]
         forecast_subset = forecast_actual[col]
-        ps.plot_model_comparison(
-            data=historical_subset,
-            models={"VAR Forecast": forecast_subset},
+        plot_forecast(
+            historical_subset,
+            forecast_subset,
             title=f"VAR Forecast: {col}",
             xlabel="Time",
             ylabel="Value",
@@ -180,11 +204,11 @@ def forecast_next_20_periods() -> None:
 def main() -> None:
     notebook_step_001()
     load_economic_data_from_fred_using_pandas_datare()
-    visualize_multivariate_data_using_plotsmith()
+    visualize_multivariate_data()
     check_stationarity_for_all_series()
     test_granger_causality()
     create_and_fit_var_model()
-    get_residuals_and_visualize_using_plotsmith()
+    get_residuals_and_visualize()
     forecast_next_20_periods()
 
 
